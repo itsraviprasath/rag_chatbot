@@ -1,0 +1,75 @@
+Company Engineering Coding Standards
+Version: 2.0
+Applies to: Backend and Platform Services
+
+==================================================
+1. General Principles
+==================================================
+
+All production code must be readable, maintainable,
+and secure. Code reviews are mandatory before merge.
+
+Automated tests must pass before deployment.
+
+==================================================
+2. Naming Conventions
+==================================================
+
+Classes:
+- Use PascalCase
+- Names must represent domain concepts
+
+Methods:
+- Use camelCase
+- Method names must start with a verb
+
+Constants:
+- Use UPPER_SNAKE_CASE
+
+==================================================
+3. Error Handling
+==================================================
+
+- Do NOT catch generic Exception
+- Catch only specific exceptions
+- Wrap checked exceptions into domain-specific exceptions
+- All errors must be logged using SLF4J
+- Stack traces must be logged only at ERROR level
+
+==================================================
+4. Security Rules (Critical)
+==================================================
+
+The following security rules are mandatory:
+
+- Passwords must NEVER be logged
+- API tokens must NEVER be logged
+- Personally Identifiable Information (PII) such as
+  email address, phone number, or physical address
+  must NOT be logged
+- Secrets must be stored in environment variables
+- Hardcoded credentials are strictly prohibited
+
+==================================================
+5. Logging Guidelines
+==================================================
+
+- Structured logging (JSON format) must be used
+- Log levels:
+  INFO  – business events
+  WARN  – recoverable issues
+  ERROR – system failures
+
+Debug logging must be disabled in production
+environments.
+
+==================================================
+6. Prohibited Practices
+==================================================
+
+The following practices are NOT allowed:
+
+- System.out.println
+- Printing stack traces directly
+- Reflection in production code
+- Bypassing validation layers

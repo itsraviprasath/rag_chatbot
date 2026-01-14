@@ -1,0 +1,56 @@
+# ===============================
+# Python
+# ===============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+
+# Virtual environments
+venv/
+.env/
+.envrc/
+
+# ===============================
+# OS files
+# ===============================
+.DS_Store
+Thumbs.db
+
+# ===============================
+# Editor / IDE
+# ===============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===============================
+# Model & Data Artifacts (Local Only)
+# ===============================
+
+# FAISS index & embeddings
+index.faiss
+texts.npy
+
+# Ollama local cache (optional safety)
+.ollama/
+
+# ===============================
+# Logs & Outputs
+# ===============================
+*.log
+output.json
+
+# ===============================
+# Temporary / Scratch
+# ===============================
+tmp/
+temp/
+
+# ===============================
+# Jupyter
+# ===============================
+.ipynb_checkpoints/

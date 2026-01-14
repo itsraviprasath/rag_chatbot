@@ -1,0 +1,71 @@
+Infrastructure Runbook
+System: Production Kubernetes Cluster
+Version: 2.1
+
+==================================================
+1. Cluster Overview
+==================================================
+
+The production cluster runs on Kubernetes.
+Autoscaling is enabled via Horizontal Pod Autoscaler (HPA).
+Nodes use a mix of on-demand and spot instances.
+
+==================================================
+2. Common Incidents
+==================================================
+
+CrashLoopBackOff:
+- Application startup failure
+- Missing environment variables
+- Invalid configuration
+- Image pull errors
+
+High Latency:
+- CPU throttling
+- Memory pressure
+- Downstream service issues
+
+==================================================
+3. Mandatory Rules
+==================================================
+
+The following rules MUST be followed:
+
+- Always inspect pod logs before restarting
+- Never restart deployments without identifying root cause
+- Secrets must never be logged
+- Production pods must not be deleted manually
+
+==================================================
+4. Diagnostic Commands
+==================================================
+
+Check pod status:
+kubectl get pods
+
+Describe pod:
+kubectl describe pod <pod-name>
+
+Check logs:
+kubectl logs <pod-name>
+
+Check events:
+kubectl get events --sort-by=.metadata.creationTimestamp
+
+==================================================
+5. Incident Response Process
+==================================================
+
+1. Identify the impacted service
+2. Collect logs and metrics
+3. Determine root cause
+4. Apply minimal remediation
+5. Document the incident
+
+==================================================
+6. Post-Incident Actions
+==================================================
+
+- Create a post-mortem document
+- Identify preventive measures
+- Update monitoring alerts if required
